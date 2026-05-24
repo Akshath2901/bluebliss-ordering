@@ -1,0 +1,177 @@
+/* ══════════════════════════════════════════════════════════════
+   BLUEBLISS — BILLING PAGE V2.0
+   src/jsx/Billing.css
+══════════════════════════════════════════════════════════════ */
+
+.billing-page {
+  --bl-bg:        #0D0D0A;
+  --bl-surface:   rgba(20, 19, 14, 0.92);
+  --bl-border:    rgba(242, 195, 90, 0.14);
+  --bl-border-md: rgba(242, 195, 90, 0.25);
+  --bl-gold:      #F2C35A;
+  --bl-gold-d:    #C9920A;
+  --bl-gold-glow: rgba(242, 195, 90, 0.22);
+  --bl-text:      #F0EBE0;
+  --bl-text-dim:  rgba(240, 235, 224, 0.58);
+  --bl-text-muted:rgba(240, 235, 224, 0.32);
+  --bl-orange:    #FC8019;
+  --bl-blur:      blur(24px) saturate(160%);
+}
+
+[data-theme="light"] .billing-page {
+  --bl-bg:        #F9F6EE;
+  --bl-surface:   rgba(255, 255, 255, 0.96);
+  --bl-border:    rgba(184, 134, 11, 0.14);
+  --bl-border-md: rgba(184, 134, 11, 0.28);
+  --bl-gold:      #B8860B;
+  --bl-gold-d:    #8A6000;
+  --bl-gold-glow: rgba(184, 134, 11, 0.2);
+  --bl-text:      #1A1208;
+  --bl-text-dim:  rgba(26, 18, 8, 0.62);
+  --bl-text-muted:rgba(26, 18, 8, 0.38);
+  --bl-orange:    #D35400;
+}
+
+.billing-page {
+  min-height: 100vh;
+  background: var(--bl-bg);
+  color: var(--bl-text);
+  font-family: 'DM Sans', sans-serif;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 48px 20px 100px;
+  transition: background 0.35s ease;
+}
+
+.billing-container {
+  width: 100%; max-width: 480px;
+}
+
+.billing-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px;
+  background: var(--bl-surface);
+  border: 1px solid var(--bl-border);
+  border-radius: 10px; color: var(--bl-gold);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  margin-bottom: 28px; transition: all 0.25s ease;
+}
+.billing-back:hover { background: var(--bl-gold); color: #1A1208; border-color: var(--bl-gold); }
+
+.billing-header { text-align: center; margin-bottom: 32px; }
+
+.billing-eyebrow {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px; letter-spacing: 4px;
+  color: var(--bl-gold); margin-bottom: 10px; display: block;
+}
+
+.billing-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic; font-size: 42px; font-weight: 700;
+  color: var(--bl-text); letter-spacing: -0.5px; margin: 0;
+}
+
+.billing-card {
+  background: var(--bl-surface);
+  backdrop-filter: var(--bl-blur);
+  -webkit-backdrop-filter: var(--bl-blur);
+  border: 1px solid var(--bl-border);
+  border-radius: 22px; padding: 32px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.18);
+  position: relative; overflow: hidden;
+  animation: blSlideUp 0.6s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+.billing-card::before {
+  content: '';
+  position: absolute; top:0; left:0; right:0; height:1px;
+  background: linear-gradient(90deg, transparent, var(--bl-gold), transparent);
+}
+
+@keyframes blSlideUp {
+  from { opacity:0; transform: translateY(32px); }
+  to   { opacity:1; transform: none; }
+}
+
+/* Items */
+.billing-items { display: flex; flex-direction: column; gap: 12px; }
+
+.billing-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--bl-border);
+}
+.billing-item:last-child { border-bottom: none; }
+
+.billing-item-left { display: flex; align-items: center; gap: 10px; }
+
+.billing-item-name {
+  font-size: 14px; font-weight: 600; color: var(--bl-text);
+}
+.billing-item-qty {
+  font-size: 12px; color: var(--bl-text-muted);
+  background: var(--bl-border);
+  padding: 2px 8px; border-radius: 10px;
+}
+.billing-item-price {
+  font-size: 14px; font-weight: 700; color: var(--bl-gold);
+}
+
+/* Divider */
+.billing-divider {
+  height: 1px; margin: 20px 0;
+  background: linear-gradient(90deg, transparent, var(--bl-border-md), transparent);
+}
+
+/* Row group */
+.billing-rows { display: flex; flex-direction: column; gap: 10px; }
+
+.billing-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; color: var(--bl-text-dim);
+}
+
+/* Total */
+.billing-total {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 4px;
+}
+.billing-total span:first-child {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px; font-weight: 700; color: var(--bl-text);
+}
+.billing-total-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 28px; font-weight: 700; color: var(--bl-gold);
+}
+
+/* Pay button */
+.billing-pay-btn {
+  width: 100%; margin-top: 28px; padding: 16px;
+  background: linear-gradient(135deg, var(--bl-orange), #e07310);
+  border: none; border-radius: 16px; color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 6px 24px rgba(252,128,25,0.3);
+  transition: all 0.3s ease; position: relative; overflow: hidden;
+}
+.billing-pay-btn::before {
+  content: '';
+  position: absolute; top:0; left:-80%;
+  width:60%; height:100%;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.22) 50%, transparent 60%);
+}
+.billing-pay-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(252,128,25,0.45);
+}
+.billing-pay-btn:hover:not(:disabled)::before { animation: blSheen 0.55s ease forwards; }
+.billing-pay-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@keyframes blSheen { to { left: 120%; } }
+
+@media (max-width: 480px) {
+  .billing-page { padding: 28px 14px 80px; }
+  .billing-card { padding: 24px 20px; border-radius: 18px; }
+  .billing-title { font-size: 34px; }
+}

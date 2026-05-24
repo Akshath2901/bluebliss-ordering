@@ -1,0 +1,395 @@
+/* ══════════════════════════════════════════════════════════════
+   BLUEBLISS — ORDER TRACKING V2.0
+   src/jsx/OrderTracking.css
+   Dynamic status color via --oc CSS variable set on .ot-page
+══════════════════════════════════════════════════════════════ */
+
+/* ── Variables ──────────────────────────────────────────────── */
+.ot-page {
+  --ot-bg:        #0D0D0A;
+  --ot-surface:   rgba(20, 19, 14, 0.92);
+  --ot-surface2:  rgba(28, 26, 20, 0.7);
+  --ot-border:    rgba(242, 195, 90, 0.12);
+  --ot-border-md: rgba(242, 195, 90, 0.22);
+  --ot-gold:      #F2C35A;
+  --ot-gold-d:    #C9920A;
+  --ot-gold-glow: rgba(242, 195, 90, 0.22);
+  --ot-text:      #F0EBE0;
+  --ot-text-dim:  rgba(240, 235, 224, 0.55);
+  --ot-text-muted:rgba(240, 235, 224, 0.28);
+  --ot-green:     #4CAF50;
+  --ot-blur:      blur(24px) saturate(160%);
+  /* --oc and --oc-glow set dynamically inline */
+  --oc:     #FF9800;
+  --oc-glow:#FF980055;
+}
+
+[data-theme="light"] .ot-page {
+  --ot-bg:        #F9F6EE;
+  --ot-surface:   rgba(255, 255, 255, 0.96);
+  --ot-surface2:  rgba(242, 237, 216, 0.7);
+  --ot-border:    rgba(184, 134, 11, 0.12);
+  --ot-border-md: rgba(184, 134, 11, 0.24);
+  --ot-gold:      #B8860B;
+  --ot-gold-d:    #8A6000;
+  --ot-gold-glow: rgba(184, 134, 11, 0.2);
+  --ot-text:      #1A1208;
+  --ot-text-dim:  rgba(26, 18, 8, 0.62);
+  --ot-text-muted:rgba(26, 18, 8, 0.38);
+  --ot-green:     #16A34A;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE BASE
+══════════════════════════════════════════════════════════════ */
+.ot-page {
+  min-height: 100vh;
+  background: var(--ot-bg);
+  color: var(--ot-text);
+  font-family: 'DM Sans', sans-serif;
+  padding-bottom: 120px;
+  transition: background 0.35s ease;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CENTERED STATES (loading / auth / empty)
+══════════════════════════════════════════════════════════════ */
+.ot-centered {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 70vh; padding: 20px 24px; text-align: center;
+  gap: 8px;
+}
+
+/* Spinning loading emoji */
+.ot-spin-emoji {
+  font-size: 52px;
+  display: block;
+  animation: otSpin 1.6s linear infinite;
+  margin-bottom: 8px;
+}
+@keyframes otSpin { to { transform: rotate(360deg); } }
+
+.ot-loading-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px; letter-spacing: 3px; color: var(--ot-gold); margin: 0;
+}
+
+/* State icons & text */
+.ot-state-icon { font-size: 64px; display: block; margin-bottom: 8px; }
+
+.ot-state-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 28px; font-weight: 700;
+  color: var(--ot-text); margin: 8px 0 4px;
+}
+
+.ot-state-sub {
+  font-size: 14px; color: var(--ot-text-muted);
+  max-width: 260px; line-height: 1.65; margin: 0;
+}
+
+/* Gold button */
+.ot-gold-btn {
+  padding: 13px 30px; margin-top: 20px;
+  background: linear-gradient(135deg, var(--ot-gold), var(--ot-gold-d));
+  border: none; border-radius: 12px;
+  color: #1A1208; font-family: 'DM Sans', sans-serif;
+  font-size: 14px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 4px 18px var(--ot-gold-glow);
+  transition: all 0.3s ease;
+}
+.ot-gold-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 26px var(--ot-gold-glow); }
+
+/* ══════════════════════════════════════════════════════════════
+   LAST ORDER CARD (no active orders state)
+══════════════════════════════════════════════════════════════ */
+.ot-last-order-card {
+  width: 100%; max-width: 360px; margin-top: 24px;
+  background: var(--ot-surface);
+  border: 1px solid var(--ot-border);
+  border-radius: 16px; padding: 18px 20px;
+  text-align: left;
+}
+
+.ot-last-order-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px; letter-spacing: 2px;
+  color: var(--ot-green); margin: 0 0 12px; text-transform: uppercase;
+}
+
+.ot-last-item {
+  display: flex; justify-content: space-between; padding: 8px 0;
+}
+.ot-last-item.bordered { border-bottom: 1px solid var(--ot-border); }
+
+.ot-last-item-name { font-size: 13px; color: var(--ot-text-dim); }
+.ot-last-item-price { font-size: 13px; font-weight: 700; color: var(--ot-gold); }
+
+.ot-last-more { font-size: 11px; color: var(--ot-text-muted); margin: 6px 0 0; }
+
+.ot-last-total {
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid var(--ot-border-md); margin-top: 12px; padding-top: 12px;
+  font-size: 13px; color: var(--ot-text-dim);
+}
+.ot-last-total-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 20px; font-weight: 700; color: var(--ot-gold);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TOP BAR & STICKY HEADER (active order view)
+══════════════════════════════════════════════════════════════ */
+.ot-top-bar {
+  padding: 20px 20px 0;
+}
+
+.ot-sticky-header {
+  position: sticky; top: 0; z-index: 50;
+  padding: 18px 20px 14px;
+  background: linear-gradient(180deg, var(--ot-bg) 60%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.ot-back {
+  background: var(--ot-surface2);
+  border: 1px solid var(--ot-border);
+  color: var(--ot-text-dim);
+  padding: 8px 16px; border-radius: 9px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all 0.25s ease; margin-bottom: 12px;
+  display: inline-block;
+}
+.ot-back:hover { background: var(--ot-gold); color: #1A1208; border-color: var(--ot-gold); }
+
+.ot-header-row {
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.ot-live-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 24px; font-weight: 700;
+  color: var(--ot-gold); margin: 0;
+}
+
+.ot-order-id {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px; letter-spacing: 3px;
+  color: var(--ot-text-muted); margin: 2px 0 0;
+}
+
+/* Live badge — uses --oc dynamic color */
+.ot-live-badge {
+  display: flex; align-items: center; gap: 7px;
+  background: color-mix(in srgb, var(--oc) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--oc) 35%, transparent);
+  border-radius: 20px; padding: 7px 14px;
+  /* Fallback for no color-mix support */
+  background: rgba(255, 152, 0, 0.1);
+  border-color: rgba(255, 152, 0, 0.3);
+}
+
+.ot-live-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--oc);
+  box-shadow: 0 0 6px var(--oc);
+  animation: otLivePulse 1.5s infinite;
+}
+@keyframes otLivePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.6); }
+}
+
+.ot-live-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 12px; letter-spacing: 2px;
+  color: var(--oc); text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   BODY PADDING
+══════════════════════════════════════════════════════════════ */
+.ot-body { padding: 16px 20px 0; }
+
+/* ══════════════════════════════════════════════════════════════
+   STATUS BANNER  — uses --oc dynamic color
+══════════════════════════════════════════════════════════════ */
+.ot-status-banner {
+  background: color-mix(in srgb, var(--oc) 10%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--oc) 30%, transparent);
+  /* Fallback */
+  background: rgba(255, 152, 0, 0.08);
+  border-color: rgba(255, 152, 0, 0.28);
+  border-radius: 18px; padding: 20px;
+  margin-bottom: 16px;
+  animation: otFadeIn 0.4s ease both;
+}
+@keyframes otFadeIn {
+  from { opacity:0; transform: translateY(12px); }
+  to   { opacity:1; transform: none; }
+}
+
+.ot-banner-icon { font-size: 28px; margin: 0 0 8px; }
+
+.ot-banner-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 17px; font-weight: 800;
+  color: var(--oc); margin: 0 0 6px;
+}
+
+.ot-banner-msg {
+  font-size: 13px; color: var(--ot-text-dim);
+  margin: 0; line-height: 1.6;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   STEP TRACKER
+══════════════════════════════════════════════════════════════ */
+.ot-step-tracker {
+  background: var(--ot-surface2);
+  border: 1px solid var(--ot-border);
+  border-radius: 18px; padding: 22px 16px;
+  margin-bottom: 16px;
+  display: flex; align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+}
+
+.ot-step-item {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; position: relative;
+}
+
+/* Connector line */
+.ot-connector {
+  position: absolute; top: 15px; right: 50%;
+  width: 100%; height: 2px;
+  background: var(--ot-border);
+  z-index: 0; transition: background 0.5s ease;
+}
+.ot-connector.done    { background: var(--ot-green); }
+.ot-connector.partial {
+  background: linear-gradient(90deg, var(--ot-green) 50%, var(--ot-border) 50%);
+}
+
+/* Step circle */
+.ot-step-circle {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800;
+  position: relative; z-index: 1;
+  background: var(--ot-surface);
+  border: 2px solid var(--ot-border);
+  color: var(--ot-text-muted);
+  transition: all 0.4s ease;
+}
+
+.ot-step-circle.done {
+  background: rgba(76, 175, 80, 0.15);
+  border-color: var(--ot-green);
+  color: var(--ot-green);
+  font-size: 13px;
+}
+
+.ot-step-circle.current {
+  background: color-mix(in srgb, var(--oc) 15%, transparent);
+  border-color: var(--oc);
+  color: var(--oc);
+  /* Fallback */
+  background: rgba(255, 152, 0, 0.12);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--oc) 20%, transparent);
+  animation: otCurrentGlow 2s infinite;
+}
+
+@keyframes otCurrentGlow {
+  0%, 100% { box-shadow: 0 0 14px var(--oc-glow, rgba(255,152,0,0.4)); }
+  50%       { box-shadow: 0 0 24px var(--oc-glow, rgba(255,152,0,0.6)); }
+}
+
+/* Step label */
+.ot-step-label {
+  font-size: 9px; margin-top: 7px; text-align: center;
+  font-weight: 600; line-height: 1.3; max-width: 52px;
+  color: var(--ot-text-muted);
+  transition: color 0.3s ease;
+}
+.ot-step-label.done    { color: rgba(76, 175, 80, 0.65); }
+.ot-step-label.current { color: var(--oc); font-weight: 800; }
+
+/* ══════════════════════════════════════════════════════════════
+   CARD (items + address)
+══════════════════════════════════════════════════════════════ */
+.ot-card {
+  background: var(--ot-surface);
+  border: 1px solid var(--ot-border);
+  border-radius: 16px; padding: 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+  transition: border-color 0.25s ease;
+}
+.ot-card:hover { border-color: var(--ot-border-md); }
+
+.ot-card-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px; letter-spacing: 3px;
+  color: var(--ot-gold); margin: 0 0 14px; text-transform: uppercase;
+}
+
+/* Item rows */
+.ot-item-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0;
+}
+.ot-item-row.bordered { border-bottom: 1px solid var(--ot-border); }
+
+.ot-item-info { flex: 1; }
+.ot-item-name { font-size: 14px; font-weight: 600; color: var(--ot-text); margin: 0 0 3px; }
+.ot-item-qty  { font-size: 11px; color: var(--ot-text-muted); margin: 0; }
+.ot-item-total { font-size: 14px; font-weight: 700; color: var(--ot-gold); flex-shrink: 0; }
+
+/* Total row */
+.ot-total-row {
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid var(--ot-border-md);
+  margin-top: 12px; padding-top: 12px;
+}
+.ot-total-label { font-size: 14px; font-weight: 700; color: var(--ot-text); }
+.ot-total-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 22px; font-weight: 700; color: var(--ot-gold);
+}
+
+/* Address */
+.ot-address-label {
+  font-size: 14px; font-weight: 700; color: var(--ot-text);
+  text-transform: capitalize; margin: 0 0 6px;
+}
+.ot-address-text { font-size: 13px; color: var(--ot-text-dim); line-height: 1.6; margin: 0; }
+.ot-address-eta  { font-size: 12px; color: var(--ot-green); font-weight: 700; margin: 8px 0 0; }
+
+/* ── No contact ── */
+.ot-no-contact {
+  padding: 13px 18px; border-radius: 12px;
+  background: rgba(226,55,68,0.08);
+  border: 1px solid rgba(226,55,68,0.22);
+  color: #E23744; font-weight: 700; font-size: 13px; text-align: center;
+  margin-bottom: 12px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .ot-body { padding: 12px 14px 0; }
+  .ot-sticky-header { padding: 14px 14px 10px; }
+  .ot-step-tracker { padding: 18px 10px; }
+  .ot-step-circle { width: 28px; height: 28px; font-size: 12px; }
+  .ot-connector { top: 13px; }
+  .ot-step-label { font-size: 8px; max-width: 44px; }
+  .ot-card { padding: 14px; }
+  .ot-live-title { font-size: 20px; }
+  .ot-last-order-card { max-width: 100%; }
+}
