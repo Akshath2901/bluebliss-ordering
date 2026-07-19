@@ -1,5 +1,9 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/velora.ts": { "maxDuration": 10 }
+  },
   "rewrites": [
-    { "source": "/((?!api/).*)",  "destination": "/index.html" }
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
